@@ -1,4 +1,9 @@
 # Movie Recommendation System
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0%3a141e30%2c100%3a243b55&height=230&section=header&text=Movie+Recommender&fontSize=38&fontColor=ffffff&fontAlignY=35&desc=Recommendations+%7c+Similarity+%7c+Cinema+Analytics&descSize=16&descAlignY=55&animation=fadeIn" alt="Movie Recommender project banner" width="100%" />
+</p>
+
+<p align="center"><em>Project-themed banner generated from an internet-hosted image service for a cleaner GitHub presentation.</em></p>
 
 A collaborative-filtering project that recommends movies from MovieLens user ratings using cosine similarity.
 
