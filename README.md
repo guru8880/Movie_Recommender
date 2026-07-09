@@ -1,22 +1,93 @@
-# Movie Recommendation System (Collaborative Filtering)
+# Movie Recommendation System
 
-Objective: Build a basic collaborative filtering-based movie recommendation system using cosine similarity.
+A collaborative-filtering project that recommends movies from MovieLens user ratings using cosine similarity.
 
-Deliverables:
-- Jupyter notebook with code
-- Similarity matrix (subset heatmap)
-- Recommendation examples for sample users and movies
+## Overview
 
-How to run:
-1. Create and activate venv:
-   python -m venv venv
-   venv\Scripts\activate
-2. Install dependencies:
-   pip install -r requirements.txt
-3. Start Jupyter:
-   jupyter lab
-4. Open `movie_recommender.ipynb` and run cells top→bottom.
+The notebook creates user–item and item–user rating matrices, measures similarity between movies and users, and generates personalized recommendations while excluding titles a user has already rated.
 
-Data:
-- The notebook downloads the MovieLens "ml-latest-small" dataset automatically (if internet available),
-  or you may place your `ratings.csv` and `movies.csv` in a `data/` folder.
+MovieLens `ml-latest-small` is downloaded automatically on the first run.
+
+## Recommendation Pipeline
+
+```mermaid
+flowchart LR
+    A[MovieLens ratings] --> B[User-item matrix]
+    B --> C[Cosine similarity]
+    C --> D[Score unseen movies]
+    D --> E[Top-N recommendations]
+```
+
+## Features
+
+- automatic MovieLens download and extraction
+- data-quality and popularity analysis
+- item–item cosine similarity
+- user–user similarity exploration
+- personalized top-N recommendations
+- similarity heatmap for popular movies
+- CSV export of sample results
+
+The saved notebook builds a matrix for 610 users and 9,724 movies.
+
+## Outputs
+
+- `output/similarity_top_movies.csv`
+- `output/recommend_for_user_1.csv`
+- similarity and rating-distribution plots
+
+## Tech Stack
+
+- Python
+- Pandas and NumPy
+- scikit-learn
+- Matplotlib and Seaborn
+- JupyterLab
+
+## Project Structure
+
+```text
+.
+|-- movie_recommender.ipynb
+|-- requirements.txt
+|-- .gitignore
+`-- README.md
+```
+
+The notebook creates `data/` and `output/` during execution.
+
+## Installation and Usage
+
+```bash
+git clone https://github.com/guru8880/Movie_Recommender.git
+cd Movie_Recommender
+python -m venv venv
+```
+
+```bash
+# Windows
+venv\Scripts\activate
+
+# macOS/Linux
+source venv/bin/activate
+```
+
+```bash
+pip install -r requirements.txt
+jupyter lab
+```
+
+Open `movie_recommender.ipynb` and run all cells. The first run requires internet access unless MovieLens data already exists under `data/ml-latest-small/`.
+
+## Limitations
+
+- New users and movies suffer from the cold-start problem.
+- Raw cosine similarity does not model changing preferences or context.
+- The notebook demonstrates offline recommendations and does not include online evaluation.
+
+## Future Improvements
+
+- add precision@K, recall@K, and ranking evaluation
+- compare matrix factorization and content-based methods
+- introduce popularity-aware fallback recommendations
+- serve recommendations through an API or web interface
